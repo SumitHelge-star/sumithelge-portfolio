@@ -51,11 +51,11 @@ export const siteConfig = {
   siteUrl: 'https://your-portfolio.vercel.app', // TODO: replace after deploying
   email: '112415081@cse.iiitp.ac.in',
   /** Set to a path in /public (e.g. "/profile.jpg") once you add your photo. */
-  photo: '' as string,
+  photo: '/profile.png' as string,
   /** Replace /public/resume.pdf with your actual resume (keep the same filename). */
   resumeUrl: '/resume.pdf',
   socials: {
-    github: 'https://github.com/your-username', // TODO
+    github: 'https://github.com/SumitHelge-star',
     linkedin: 'https://www.linkedin.com/in/your-username', // TODO
     leetcode: 'https://leetcode.com/u/your-username', // TODO
     codechef: 'https://www.codechef.com/users/your-username', // TODO
@@ -233,8 +233,8 @@ export const projects: Project[] = [
       'LLM-as-a-Judge eval harness: 86% task success (43 of 50)',
     ],
     stack: ['Python', 'AI Agents', 'Tree-sitter', 'Docker', 'FastAPI'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/CODEPILOT',
+    demoUrl: '',
     featured: true,
   },
   {
@@ -253,8 +253,8 @@ export const projects: Project[] = [
       'Deployed on Render with GitHub Actions CI on every push',
     ],
     stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLAlchemy', 'Gemini'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/AI-WORLD-BUILDER',
+    demoUrl: '',
     featured: true,
   },
   {
@@ -273,8 +273,8 @@ export const projects: Project[] = [
       'Cloudinary, Razorpay and Google Maps integrations',
     ],
     stack: ['LangChain', 'RAG', 'React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/KRISHISAMADHAN',
+    demoUrl: '',
   },
   {
     slug: 'tpool',
@@ -297,8 +297,8 @@ export const projects: Project[] = [
       'Payment integration',
     ],
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'OpenRouteService'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/tpool-ai',
+    demoUrl: 'https://tpool-ai.vercel.app',
   },
   {
     slug: 'vireo-audio',
@@ -315,8 +315,8 @@ export const projects: Project[] = [
       '44 passing automated tests',
     ],
     stack: ['Python', 'Streamlit', 'Pandas'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/vireo-support-intelligence',
+    demoUrl: '',
   },
   {
     slug: 'student-erp',
@@ -332,8 +332,8 @@ export const projects: Project[] = [
       'Fee and receipt management',
     ],
     stack: ['React', 'SQL'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/ERP-PORTAL',
+    demoUrl: '',
   },
 ]
 

@@ -46,7 +46,7 @@ function ProfilePortrait() {
           <img
             src={siteConfig.photo}
             alt={`Portrait of ${siteConfig.name}`}
-            className="size-full object-cover"
+            className="size-full object-cover object-top"
           />
         ) : (
           <>
