@@ -20,7 +20,7 @@ export function Projects() {
           <ProjectCard key={project.slug} project={project} delay={i * 0.08} size="large" />
         ))}
       </div>
-      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         {others.map((project, i) => (
           <ProjectCard key={project.slug} project={project} delay={i * 0.06} />
         ))}

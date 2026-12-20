@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react'
+import { ArrowUpRight, Code2 } from 'lucide-react'
 import { BrandIcon } from '@/components/brand-icon'
 import { Reveal } from '@/components/reveal'
 import { SectionHeading } from '@/components/section-heading'
@@ -11,7 +11,7 @@ export function Profiles() {
     <section aria-labelledby="profiles-title" className="mx-auto max-w-6xl px-5 py-24 md:px-8">
       <SectionHeading id="profiles-title" eyebrow="profiles" title="Find me around the web" />
 
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {codingProfiles.map((profile, i) => (
           <li key={profile.name}>
             <Reveal delay={i * 0.06} className="h-full">
@@ -22,7 +22,11 @@ export function Profiles() {
                 className="gradient-border glass group flex h-full flex-col gap-4 rounded-2xl border border-border p-6 transition-transform duration-300 hover:-translate-y-1 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
               >
                 <div className="flex items-center justify-between">
-                  <BrandIcon slug={profile.icon} className="size-7 text-foreground" />
+                  {profile.icon === 'codechef' ? (
+                    <Code2 className="size-7 text-foreground" aria-hidden="true" />
+                  ) : (
+                    <BrandIcon slug={profile.icon} className="size-7 text-foreground" />
+                  )}
                   <ArrowUpRight
                     className="size-5 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary"
                     aria-hidden="true"

@@ -15,6 +15,8 @@ const personJsonLd = {
   '@type': 'Person',
   name: siteConfig.name,
   jobTitle: siteConfig.title,
+  url: siteConfig.siteUrl,
+  email: siteConfig.email,
   address: { '@type': 'PostalAddress', addressLocality: 'Pune', addressRegion: 'Maharashtra', addressCountry: 'IN' },
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Indian Institute of Information Technology, Pune' },
   sameAs: Object.values(siteConfig.socials),

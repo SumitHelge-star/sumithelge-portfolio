@@ -5,6 +5,9 @@ import { useEffect, useRef } from 'react'
 type Node = { x: number; y: number; vx: number; vy: number; r: number; hue: 0 | 1 }
 
 const LINK_DISTANCE = 130
+const LINK_DISTANCE_SQ = LINK_DISTANCE * LINK_DISTANCE
+const POINTER_DISTANCE = 160
+const POINTER_DISTANCE_SQ = POINTER_DISTANCE * POINTER_DISTANCE
 
 export function NeuralBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -41,7 +44,8 @@ export function NeuralBackground() {
       canvas!.width = width * dpr
       canvas!.height = height * dpr
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0)
-      const count = Math.min(80, Math.floor((width * height) / 16000))
+      const maxNodes = width < 768 ? 28 : 56
+      const count = Math.min(maxNodes, Math.floor((width * height) / 22000))
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -62,8 +66,9 @@ export function NeuralBackground() {
           const b = nodes[j]
           const dx = a.x - b.x
           const dy = a.y - b.y
-          const dist = Math.hypot(dx, dy)
-          if (dist < LINK_DISTANCE) {
+          const distSq = dx * dx + dy * dy
+          if (distSq < LINK_DISTANCE_SQ) {
+            const dist = Math.sqrt(distSq)
             ctx!.globalAlpha = (1 - dist / LINK_DISTANCE) * 0.22 * baseAlpha
             ctx!.strokeStyle = a.hue || b.hue ? colors.violet : colors.primary
             ctx!.lineWidth = 0.8
@@ -73,9 +78,12 @@ export function NeuralBackground() {
             ctx!.stroke()
           }
         }
-        const pd = Math.hypot(a.x - pointer.x, a.y - pointer.y)
-        if (pd < 160) {
-          ctx!.globalAlpha = (1 - pd / 160) * 0.35 * baseAlpha
+        const pdx = a.x - pointer.x
+        const pdy = a.y - pointer.y
+        const pdSq = pdx * pdx + pdy * pdy
+        if (pdSq < POINTER_DISTANCE_SQ) {
+          const pd = Math.sqrt(pdSq)
+          ctx!.globalAlpha = (1 - pd / POINTER_DISTANCE) * 0.35 * baseAlpha
           ctx!.strokeStyle = colors.primary
           ctx!.beginPath()
           ctx!.moveTo(a.x, a.y)
@@ -107,8 +115,11 @@ export function NeuralBackground() {
     }
 
     resize()
-    if (reduceMotion) draw()
-    else frame = requestAnimationFrame(step)
+    draw()
+    const isDesktop = window.matchMedia('(min-width: 768px)').matches
+    if (!reduceMotion && isDesktop) {
+      frame = requestAnimationFrame(step)
+    }
 
     const onResize = () => {
       resize()
@@ -125,7 +136,7 @@ export function NeuralBackground() {
     }
 
     const visibility = new IntersectionObserver(([entry]) => {
-      if (reduceMotion) return
+      if (reduceMotion || !isDesktop) return
       if (entry.isIntersecting && !running) {
         running = true
         frame = requestAnimationFrame(step)

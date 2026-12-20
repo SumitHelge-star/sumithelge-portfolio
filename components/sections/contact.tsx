@@ -33,7 +33,7 @@ export function Contact() {
                 <Mail className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 <span className="truncate">{siteConfig.email}</span>
               </a>
-              <CopyEmail email={siteConfig.email} />
+              <CopyEmail email={siteConfig.email} label="email address" />
             </div>
             <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" className={linkClass}>
               <BrandIcon slug="linkedin" className="size-4 text-primary" />

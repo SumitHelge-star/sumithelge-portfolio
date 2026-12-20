@@ -1,12 +1,12 @@
 /**
  * Central configuration for the portfolio.
  * Edit this file to update personal details, links, skills and projects.
- * Values marked `TODO` are placeholders that still need your real information.
+ * Values marked `TODO` still need live URLs when ready.
  */
 
 export type SkillItem = {
   name: string
-  /** Optional Simple Icons slug (https://simpleicons.org) for a technology logo. */
+  /** Optional icon slug matching /public/icons/<slug>.svg */
   icon?: string
 }
 
@@ -22,6 +22,7 @@ export type Project = {
   slug: string
   name: string
   tagline: string
+  period?: string
   description: string
   features: string[]
   planned?: string[]
@@ -33,6 +34,18 @@ export type Project = {
   featured?: boolean
 }
 
+export type Achievement = {
+  title: string
+  description: string
+}
+
+export type Certification = {
+  title: string
+  issuer: string
+  description: string
+  url: string
+}
+
 export const siteConfig = {
   name: 'Sumit Pramod Helge',
   shortName: 'Sumit Helge',
@@ -41,24 +54,23 @@ export const siteConfig = {
   location: 'Pune, Maharashtra, India',
   availability: 'Open to internships, hackathons and collaborative opportunities',
   tagline:
-    'Building intelligent systems that turn complex problems into practical solutions.',
+    'Building tool-using LLM agents, retrieval systems and reliable Python backends.',
   rotatingRoles: [
     'Generative AI Developer',
     'AI Agent Developer',
     'Backend Developer',
     'Computer Science Undergraduate',
   ],
-  siteUrl: 'https://your-portfolio.vercel.app', // TODO: replace after deploying
-  email: 'your.email@example.com', // TODO: replace with your email address
-  /** Set to a path in /public (e.g. "/profile.jpg") once you add your photo. */
-  photo: '' as string,
-  /** Replace /public/resume.pdf with your actual resume (keep the same filename). */
+  siteUrl: 'https://v0-sumit-helge-portfolio.vercel.app',
+  email: '112415081@cse.iiitp.ac.in',
+  photo: '/profile.jpg',
   resumeUrl: '/resume.pdf',
   socials: {
-    github: 'https://github.com/your-username', // TODO
-    linkedin: 'https://www.linkedin.com/in/your-username', // TODO
-    leetcode: 'https://leetcode.com/u/your-username', // TODO
-    devpost: 'https://devpost.com/your-username', // TODO
+    github: 'https://github.com/SumitHelge-star',
+    linkedin: 'https://www.linkedin.com/in/sumit-helge-b84375367/',
+    leetcode: 'https://leetcode.com/u/sumithelge5302/',
+    codechef: 'https://www.codechef.com/users/sumithelge',
+    devpost: 'https://devpost.com/112415081',
   },
 }
 
@@ -74,17 +86,17 @@ export const navItems = [
 
 export const about = {
   paragraphs: [
-    'I am a Computer Science undergraduate at IIIT Pune with a strong interest in Generative AI, Agentic AI, backend engineering and AI system design.',
-    'I focus on building intelligent applications powered by Large Language Models, tool-using AI agents, retrieval-augmented generation and multi-agent architectures.',
-    'My interests include developing reliable, scalable AI systems, integrating AI into real-world applications and exploring production-grade AI engineering practices.',
-    'I enjoy solving challenging problems, participating in hackathons and continuously learning emerging technologies.',
+    'I am a Computer Science undergraduate at IIIT Pune (B.Tech CSE, 2024–2028) focused on backend engineering, Generative AI and agentic system design.',
+    'I build tool-using LLM agents, multi-agent orchestration pipelines and hybrid retrieval systems in Python — with a strong emphasis on evaluation, deterministic fallbacks and sandboxed execution.',
+    'From a 5-agent simulation council backed by 221 automated tests to a Docker-sandboxed coding agent evaluated with LLM-as-a-Judge, I care about making AI systems measurable and reliable.',
+    'Outside coursework, I have solved 500+ DSA problems across coding platforms and placed as a Top 10 finalist among 750+ teams at the LaserHack Hackathon as a solo developer.',
   ],
   focusAreas: [
-    'LLM applications',
-    'Tool-using agents',
-    'Retrieval-augmented generation',
+    'Tool-using LLM agents',
     'Multi-agent systems',
-    'Backend engineering',
+    'Hybrid RAG & search',
+    'LLM evaluation & guardrails',
+    'Python & FastAPI backends',
   ],
 }
 
@@ -92,10 +104,11 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'genai',
     title: 'Generative AI & Agentic AI',
-    description: 'Designing LLM-powered agents that reason, call tools and coordinate.',
+    description: 'Designing LLM-powered agents that reason, call tools and coordinate safely.',
     span: 'wide',
     items: [
       { name: 'Large Language Models' },
+      { name: 'Conversational AI Agents' },
       { name: 'LangChain', icon: 'langchain' },
       { name: 'LangGraph', icon: 'langgraph' },
       { name: 'Agno AI' },
@@ -110,20 +123,9 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    id: 'languages',
-    title: 'Programming Languages',
-    description: 'Core languages for systems, data and the web.',
-    items: [
-      { name: 'Python', icon: 'python' },
-      { name: 'C++', icon: 'cplusplus' },
-      { name: 'SQL', icon: 'postgresql' },
-      { name: 'JavaScript', icon: 'javascript' },
-    ],
-  },
-  {
     id: 'retrieval',
     title: 'Retrieval & Search',
-    description: 'Grounding models in the right context.',
+    description: 'Grounding models and ranking pipelines in relevant context.',
     items: [
       { name: 'RAG' },
       { name: 'Embeddings' },
@@ -131,15 +133,16 @@ export const skillCategories: SkillCategory[] = [
       { name: 'Hybrid Search' },
       { name: 'Re-ranking' },
       { name: 'FAISS', icon: 'meta' },
+      { name: 'ChromaDB' },
       { name: 'pgvector', icon: 'postgresql' },
-      { name: 'Vector Databases' },
       { name: 'Information Retrieval' },
+      { name: 'Recommendation Systems' },
     ],
   },
   {
     id: 'evaluation',
     title: 'AI Evaluation & Reliability',
-    description: 'Measuring quality so AI systems can be trusted.',
+    description: 'Measuring quality and resilience so AI systems hold up in production.',
     items: [
       { name: 'LLM-as-a-Judge' },
       { name: 'RAG Evaluation' },
@@ -147,17 +150,39 @@ export const skillCategories: SkillCategory[] = [
       { name: 'AI Guardrails' },
       { name: 'Recall@K' },
       { name: 'Mean Reciprocal Rank' },
+      { name: 'Fault Tolerance' },
+    ],
+  },
+  {
+    id: 'languages',
+    title: 'Programming Languages',
+    description: 'Core languages for AI systems, backends and the web.',
+    items: [
+      { name: 'Python', icon: 'python' },
+      { name: 'SQL', icon: 'postgresql' },
+      { name: 'JavaScript', icon: 'javascript' },
+      { name: 'TypeScript' },
+      { name: 'Java' },
+      { name: 'C' },
+      { name: 'C++', icon: 'cplusplus' },
     ],
   },
   {
     id: 'fullstack',
-    title: 'Full-Stack Development',
-    description: 'APIs, real-time services and interfaces around AI.',
+    title: 'Backend & Full-Stack',
+    description: 'APIs, databases, real-time services and interfaces around AI.',
     items: [
-      { name: 'React.js', icon: 'react' },
+      { name: 'FastAPI' },
       { name: 'Node.js', icon: 'nodedotjs' },
       { name: 'Express.js', icon: 'express' },
+      { name: 'React.js', icon: 'react' },
+      { name: 'Next.js' },
+      { name: 'PostgreSQL', icon: 'postgresql' },
+      { name: 'MySQL' },
+      { name: 'SQLite' },
       { name: 'MongoDB', icon: 'mongodb' },
+      { name: 'SQLAlchemy' },
+      { name: 'Prisma' },
       { name: 'Tailwind CSS', icon: 'tailwindcss' },
       { name: 'REST APIs' },
       { name: 'JWT Auth', icon: 'jwt' },
@@ -166,15 +191,17 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'tools',
-    title: 'Developer Tools',
-    description: 'Shipping and collaborating.',
+    title: 'Production & Tools',
+    description: 'Sandboxing, CI/CD, deployment and developer workflows.',
     items: [
+      { name: 'Docker' },
+      { name: 'GitHub Actions CI/CD' },
       { name: 'Git', icon: 'git' },
       { name: 'GitHub', icon: 'github' },
-      { name: 'VS Code', icon: 'visual-studio-code' },
       { name: 'Vercel', icon: 'vercel' },
       { name: 'Render', icon: 'render' },
       { name: 'Streamlit', icon: 'streamlit' },
+      { name: 'VS Code', icon: 'visual-studio-code' },
     ],
   },
 ]
@@ -190,19 +217,54 @@ export const currentlyExploring = [
 
 export const projects: Project[] = [
   {
+    slug: 'codepilot',
+    name: 'CodePilot',
+    tagline: 'Sandboxed AI Software-Engineering Agent',
+    period: 'Nov 2026 – Dec 2026',
+    description:
+      'A conversational software-engineering agent with tool calling and structured outputs that analyzes GitHub repositories, plans multi-file edits and validates changes inside a policy-controlled Docker sandbox.',
+    features: [
+      '151 passing tests across 50 automated suites',
+      'Policy-controlled Docker sandbox with path-traversal protection and rollback',
+      'SHA-256 stale-edit detection, AST validation and human approval gates',
+      'Tree-sitter AST semantic code search across 10 repos (500+ source files)',
+      'LLM-as-a-Judge eval harness with 86% task success rate (43 of 50 tasks)',
+    ],
+    stack: ['Python', 'FastAPI', 'AI Agents', 'Tree-sitter', 'Docker', 'LLM-as-a-Judge'],
+    githubUrl: 'https://github.com/SumitHelge-star/CODEPILOT',
+    demoUrl: '', // TODO: attach live demo URL when deployed
+    featured: true,
+  },
+  {
+    slug: 'ai-world-builder',
+    name: 'AI World Builder',
+    tagline: 'Multi-Agent AI Simulation Platform',
+    period: 'Aug 2026 – Sep 2026',
+    description:
+      'An end-to-end multi-agent simulation platform where a 5-agent council drives persistent world-state transitions across governance, diplomacy, military, economy and knowledge domains.',
+    features: [
+      '5-agent council verified by 221 automated backend tests',
+      'Deterministic fallback execution recovering 96% of 50 injected Gemini failures',
+      'Persistent agent memory, consequence propagation and indexed SQLAlchemy snapshots',
+      'Counterfactual simulation, predictive warnings and world replay',
+      'Deployed on Render with GitHub Actions CI running tests on every push',
+    ],
+    stack: ['Python', 'FastAPI', 'Gemini', 'React', 'TypeScript', 'SQLAlchemy', 'SQLite'],
+    githubUrl: 'https://github.com/SumitHelge-star/AI-WORLD-BUILDER',
+    demoUrl: '', // TODO: attach live demo URL soon
+    featured: true,
+  },
+  {
     slug: 'tpool',
     name: 'TPool',
     tagline: 'Intelligent Ride Pooling Platform',
     description:
-      'A college-focused private ride-pooling platform designed to make transportation affordable, efficient and accessible.',
+      'A college-focused private ride-pooling platform designed to make campus commuting affordable, efficient and accessible through detour-aware matching.',
     features: [
-      'Bike and car pooling',
-      'Dynamic multi-stop routing',
-      'Route compatibility matching',
-      'Dynamic fare splitting',
-      'Detour-aware pricing',
-      'Driver earnings calculation',
-      'Passenger booking management',
+      'Bike and car pooling with dynamic multi-stop routing',
+      'Route compatibility matching and detour-aware pricing',
+      'Dynamic fare splitting and driver earnings calculation',
+      'Passenger booking management and JWT authentication',
     ],
     planned: [
       'Live GPS tracking',
@@ -212,111 +274,113 @@ export const projects: Project[] = [
       'Payment integration',
     ],
     stack: ['React', 'Tailwind CSS', 'Node.js', 'Express.js', 'MongoDB', 'OpenRouteService', 'JWT'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-    featured: true,
-  },
-  {
-    slug: 'ai-world-builder',
-    name: 'AI World Builder',
-    tagline: 'Agentic AI Simulation Platform',
-    description:
-      'An intelligent world simulation platform where users explore dynamically evolving environments, quests and AI-driven interactions.',
-    features: [
-      'AI-driven world simulation',
-      'Dynamic quest generation',
-      'Counterfactual scenarios',
-      'World replay functionality',
-      'Social relationship graphs',
-      'AI orchestration',
-      'Consequence tracking',
-    ],
-    stack: ['Python', 'FastAPI', 'React', 'TypeScript', 'SQLAlchemy', 'SQLite'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
-    featured: true,
+    githubUrl: 'https://github.com/SumitHelge-star/tpool-ai',
+    demoUrl: 'https://tpool-ai.vercel.app/',
   },
   {
     slug: 'krushisamadhan',
-    name: 'KrushiSamadhan',
-    tagline: 'Agricultural Marketplace',
+    name: 'Krishi Samadhan',
+    tagline: 'Hybrid RAG Agricultural Marketplace',
+    period: 'Sep 2025 – Oct 2025',
     description:
-      'A digital marketplace connecting farmers and buyers to improve agricultural produce distribution.',
+      'A full-stack agricultural marketplace with a hybrid retrieval and ranking pipeline matching farmers with hotels, restaurants, vendors and animal-care centers.',
     features: [
-      'Farmer and buyer dashboards',
-      'Agricultural produce listings',
-      'Produce quality categorization',
-      'Radius-based marketplace',
-      'Order management',
-      'Secure authentication',
-      'Planned Generative AI integration',
+      'Hybrid retrieval scoring grade, freshness, location, quantity and buyer demand',
+      'Improved Recall@10 (0.62 → 0.84) and MRR (0.48 → 0.72) on 50 test queries',
+      'Embeddings-based semantic search across 500 synthetic agricultural listings',
+      'LangChain & RAG farmer assistance with <5s incremental search indexing',
+      'Integrated Cloudinary media, Razorpay payments and Google Maps search',
     ],
-    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'JWT'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    stack: ['LangChain', 'RAG', 'React.js', 'Node.js', 'Express.js', 'MongoDB'],
+    githubUrl: 'https://github.com/SumitHelge-star/KRISHISAMADHAN',
+    demoUrl: '', // TODO: attach live demo URL soon
   },
   {
     slug: 'vireo-audio',
     name: 'Vireo Audio',
     tagline: 'Customer Support Intelligence',
     description:
-      'A customer support analytics solution that transforms support ticket data into actionable business insights.',
+      'A customer support analytics solution that transforms raw support ticket data into actionable operational, SLA and ROI insights.',
     features: [
       'Analysis of 12,500+ raw support records',
-      'Duplicate ticket detection',
-      'SLA breach analysis',
-      'Agent performance leaderboard',
-      'Weekly support digest',
-      'Financial impact and ROI modeling',
-      'Interactive analytics dashboard',
-      '44 passing automated tests',
+      'Duplicate ticket detection and SLA breach analysis',
+      'Agent performance leaderboard and weekly support digest',
+      'Financial impact modeling with 44 passing automated tests',
     ],
     stack: ['Python', 'Streamlit', 'Pandas', 'Data Analytics'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/vireo-support-intelligence',
+    demoUrl: 'https://vireo-support-intelligence.onrender.com/',
   },
   {
     slug: 'student-erp',
     name: 'Centralized Student ERP',
     tagline: 'Institutional Management Portal',
     description:
-      'A centralized student management platform designed to replace fragmented institutional management systems.',
+      'A centralized student management platform designed to unify academic records, hostel occupancy and fee administration in one portal.',
     features: [
-      'Role-based dashboards',
-      'Centralized student profiles',
-      'Academic record management',
-      'Hostel occupancy management',
-      'Fee and receipt management',
-      'Administrative workflows',
+      'Role-based dashboards for students and administrators',
+      'Centralized student profiles and academic record management',
+      'Hostel occupancy tracking and allocation workflows',
+      'Fee tracking and receipt management',
     ],
     stack: ['React', 'SQL'],
-    githubUrl: '', // TODO
-    demoUrl: '', // TODO
+    githubUrl: 'https://github.com/SumitHelge-star/ERP-PORTAL',
+    demoUrl: '', // TODO: attach live demo URL soon
   },
 ]
 
 export const stats = [
-  { value: 300, suffix: '+', decimals: 0, label: 'LeetCode problems solved' },
-  { value: 99.45, suffix: '+', decimals: 2, label: 'Percentile in MHT-CET' },
-  { value: 97.8, suffix: '', decimals: 1, label: 'Percentile in JEE Main' },
+  { value: 500, suffix: '+', decimals: 0, label: 'DSA problems solved (300+ on LeetCode)' },
+  { value: 99.45, suffix: '', decimals: 2, label: 'Percentile in MHT-CET' },
+  { value: 97.8, suffix: '', decimals: 2, label: 'Percentile in JEE Main' },
 ]
 
-export const achievements = [
+export const achievements: Achievement[] = [
   {
-    title: 'JEE Advanced Qualified',
-    description: 'Qualified one of India’s most competitive engineering entrance examinations.',
+    title: 'Top 10 Finalist — LaserHack Hackathon',
+    description:
+      'Placed in the top 10 among 750+ competing teams, architecting and building the entire solution independently as a solo developer.',
   },
   {
-    title: 'Smart India Hackathon',
-    description: 'Project experience building a solution for the Smart India Hackathon.',
+    title: '500+ DSA Problems Solved',
+    description:
+      'Solved 300+ algorithmic problems on LeetCode and 500+ data structures and algorithms problems across coding platforms.',
   },
   {
-    title: 'National & International Hackathons',
-    description: 'Participated in hackathons, building working prototypes under time pressure.',
+    title: 'JEE Advanced 2024 Qualified',
+    description:
+      'Qualified JEE Advanced 2024 after securing 97.80 percentile in JEE Main and 99.45 percentile in MHT-CET.',
+  },
+]
+
+export const certifications: Certification[] = [
+  {
+    title: 'GeeksforGeeks GfG 160 (National Level)',
+    issuer: 'GeeksforGeeks',
+    description:
+      'Completed 160 consecutive days of structured algorithmic problem solving and daily coding practice.',
+    url: 'https://media.geeksforgeeks.org/courses/certificates/f759dfbb39bdbfdfe128c7f102521c0a.pdf',
   },
   {
-    title: 'Full-Stack & AI Applications',
-    description: 'Hands-on experience shipping full-stack and AI-powered applications end to end.',
+    title: 'GeeksforGeeks MERN Stack Program',
+    issuer: 'GeeksforGeeks',
+    description:
+      'Designed and completed 21 full-stack projects spanning MongoDB, Express.js, React.js and Node.js.',
+    url: 'https://media.geeksforgeeks.org/courses/certificates/c65953f555dbeb1dac9d3a2381fb42e2.pdf',
+  },
+  {
+    title: 'Delta — Full Stack Web Development (Sigma 5.0)',
+    issuer: 'Apna College',
+    description:
+      'Completed end-to-end full-stack web development training covering frontend architecture, backend APIs and databases.',
+    url: '/certificates/apna-college-delta-fullstack.pdf',
+  },
+  {
+    title: 'Prompt Engineering for ChatGPT',
+    issuer: 'Great Learning • July 2025',
+    description:
+      'Completed hands-on certification in structured prompting, reasoning patterns and LLM workflow design.',
+    url: 'https://www.mygreatlearning.com/certificate/BEVVLTUP',
   },
 ]
 
@@ -341,19 +405,25 @@ export const codingProfiles = [
   {
     name: 'GitHub',
     icon: 'github',
-    description: 'Source code, experiments and open-source work.',
+    description: 'Source code, AI agents and full-stack repositories.',
     url: siteConfig.socials.github,
   },
   {
     name: 'LeetCode',
     icon: 'leetcode',
-    description: '300+ problems solved across data structures and algorithms.',
+    description: '300+ algorithmic problems solved across data structures and algorithms.',
     url: siteConfig.socials.leetcode,
+  },
+  {
+    name: 'CodeChef',
+    icon: 'codechef',
+    description: 'Competitive programming profile and contest submissions.',
+    url: siteConfig.socials.codechef,
   },
   {
     name: 'LinkedIn',
     icon: 'linkedin',
-    description: 'Professional profile, updates and network.',
+    description: 'Professional background, updates and network.',
     url: siteConfig.socials.linkedin,
   },
   {

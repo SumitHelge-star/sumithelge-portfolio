@@ -46,7 +46,10 @@ function ProfilePortrait() {
           <img
             src={siteConfig.photo}
             alt={`Portrait of ${siteConfig.name}`}
-            className="size-full object-cover"
+            width={388}
+            height={451}
+            fetchPriority="high"
+            className="size-full object-cover object-top"
           />
         ) : (
           <>
@@ -103,7 +106,7 @@ export function Hero() {
             >
               {siteConfig.name}
             </motion.h1>
-            <motion.p {...item(0.16)} className="font-heading text-xl font-medium md:text-3xl">
+            <motion.p {...item(0.16)} className="font-heading text-lg font-medium sm:text-xl md:text-3xl">
               <span className="sr-only">Roles: {siteConfig.rotatingRoles.join(', ')}. </span>
               <span aria-hidden="true">
                 <RotatingRole />

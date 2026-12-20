@@ -42,12 +42,12 @@ export function About() {
         <Reveal delay={0.15} className="glass rounded-2xl border border-border p-7">
           <dl className="flex flex-col gap-5">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex gap-3">
-                <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                <div>
-                  <dt className="text-xs tracking-wide text-muted-foreground uppercase">{label}</dt>
-                  <dd className="mt-0.5 text-sm leading-relaxed">{value}</dd>
-                </div>
+              <div key={label} className="grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-0.5">
+                <dt className="col-start-2 row-start-1 text-xs tracking-wide text-muted-foreground uppercase">
+                  {label}
+                </dt>
+                <dd className="col-start-2 row-start-2 text-sm leading-relaxed">{value}</dd>
+                <Icon className="col-start-1 row-span-2 row-start-1 mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
               </div>
             ))}
           </dl>

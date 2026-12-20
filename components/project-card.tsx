@@ -16,7 +16,7 @@ type ProjectCardProps = {
 
 const PREVIEW_COUNT = 4
 
-function ProjectLink({ href, label, kind }: { href?: string; label: string; kind: 'code' | 'demo' }) {
+function ProjectLink({ href, label, kind }: { href: string; label: string; kind: 'code' | 'demo' }) {
   const base =
     'inline-flex h-9 items-center gap-2 rounded-lg px-3.5 text-sm font-medium transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none'
   const icon =
@@ -25,19 +25,6 @@ function ProjectLink({ href, label, kind }: { href?: string; label: string; kind
     ) : (
       <ArrowUpRight className="size-4" aria-hidden="true" />
     )
-
-  if (!href) {
-    return (
-      <span
-        aria-disabled="true"
-        title={`${label} link not added yet`}
-        className={cn(base, 'cursor-not-allowed border border-dashed border-border text-muted-foreground')}
-      >
-        {icon}
-        {kind === 'code' ? 'Code coming soon' : 'Demo coming soon'}
-      </span>
-    )
-  }
 
   return (
     <a
@@ -89,7 +76,12 @@ export function ProjectCard({ project, delay = 0, size = 'default' }: ProjectCar
         />
 
         <header className="relative">
-          <p className="font-heading text-xs font-medium tracking-wide text-primary uppercase">{project.tagline}</p>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-heading text-xs font-medium tracking-wide text-primary uppercase">{project.tagline}</p>
+            {project.period ? (
+              <span className="font-heading text-xs text-muted-foreground">{project.period}</span>
+            ) : null}
+          </div>
           <h3
             className={cn(
               'mt-2 font-heading font-semibold tracking-tight',
@@ -164,10 +156,12 @@ export function ProjectCard({ project, delay = 0, size = 'default' }: ProjectCar
           ))}
         </ul>
 
-        <footer className="relative mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
-          <ProjectLink href={project.githubUrl} label="Source code" kind="code" />
-          <ProjectLink href={project.demoUrl} label="Live demo" kind="demo" />
-        </footer>
+        {project.githubUrl || project.demoUrl ? (
+          <footer className="relative mt-6 flex flex-wrap gap-2 border-t border-border pt-5">
+            {project.githubUrl ? <ProjectLink href={project.githubUrl} label="Source code" kind="code" /> : null}
+            {project.demoUrl ? <ProjectLink href={project.demoUrl} label="Live demo" kind="demo" /> : null}
+          </footer>
+        ) : null}
       </article>
     </Reveal>
   )
