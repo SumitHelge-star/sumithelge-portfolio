@@ -12,7 +12,7 @@ export function Projects() {
         id="projects-title"
         eyebrow="projects"
         title="Featured projects"
-        description="Systems I've designed and built — from agentic simulations to platforms solving everyday problems."
+        description="Systems I've designed and built — from sandboxed coding agents and multi-agent simulations to evaluated retrieval pipelines."
       />
 
       <div className="mt-12 grid gap-5 lg:grid-cols-2">

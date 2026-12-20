@@ -46,7 +46,7 @@ export function Achievements() {
     >
       <SectionHeading id="achievements-title" eyebrow="achievements" title="Milestones so far" />
 
-      <dl className="mt-12 grid gap-4 sm:grid-cols-3">
+      <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.08} className="glass flex flex-col gap-2 rounded-2xl border border-border p-7">
             <dt className="text-sm text-muted-foreground">{stat.label}</dt>
